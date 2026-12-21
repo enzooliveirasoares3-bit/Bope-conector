@@ -73,5 +73,11 @@ client.on('interactionCreate', async interaction => {
     return interaction.reply({ content: body.slice(0, 1900), ephemeral: true });
   }
 });
+client.on('error', error => {
+  console.error('ERRO DO CLIENT DISCORD:', error);
+});
 
+client.on('shardError', error => {
+  console.error('ERRO DE CONEXÃO DISCORD:', error);
+});
 module.exports = { client, login: () => client.login(config.token) };
